@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Atlas</title>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="shell.css">
+  <script src="../icons.js"></script>
+</head>
+<body class="panel-open">
+  <header class="chrome">
+    <div class="tabstrip">
+      <div class="lights" aria-hidden="true"></div>
+      <div id="tabs" class="tabs" role="tablist" aria-label="Tabs"></div>
+      <button id="newtab" class="ib newtab" title="New tab (⌘T)" aria-label="New tab" data-icon="plus"></button>
+      <div class="drag"></div>
+    </div>
+    <div class="toolbar">
+      <button id="back" class="ib" title="Back (⌘[)" aria-label="Back" data-icon="back"></button>
+      <button id="forward" class="ib" title="Forward (⌘])" aria-label="Forward" data-icon="forward"></button>
+      <button id="reload" class="ib" title="Reload (⌘R)" aria-label="Reload"><span class="i-reload" data-icon="reload"></span><span class="i-stop" data-icon="stop"></span></button>
+      <form id="omnibox" class="omnibox" autocomplete="off">
+        <span id="site-icon" class="site-icon" aria-hidden="true"></span>
+        <input id="addr" type="text" spellcheck="false" placeholder="Search Google or type a URL" aria-label="Address and search bar">
+        <button id="star" type="button" class="ib sm star" title="Bookmark this page (⌘D)" aria-label="Bookmark this page" aria-pressed="false" data-icon="star"></button>
+      </form>
+      <button id="school-chip" class="chip" hidden title="School Schedule"><span id="school-chip-text"></span></button>
+      <button id="downloads" class="ib dl" hidden title="Downloads" aria-label="Downloads"><span data-icon="download"></span><i class="ring"></i></button>
+      <button id="shield" class="ib shield" title="Ad blocker" aria-label="Ad blocker"><span data-icon="shield"></span><b id="shield-count">0</b></button>
+      <button id="pfy" class="ib pfy" title="Programs For You" aria-label="Open Programs For You">
+        <img src="https://programsforyou.com/favicon.svg" alt="" width="16" height="16">
+      </button>
+      <button id="atlas-btn" class="ib atlas-btn" title="Atlas (⌘.)" aria-label="Show Atlas" aria-pressed="true" data-icon="atlas"></button>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="main-col">
+      <section id="summary" class="summary" hidden aria-live="polite">
+        <div class="summary-head">
+          <span class="summary-label"><span data-icon="atlas"></span>Summary</span>
+          <span id="summary-query" class="summary-query"></span>
+          <span class="grow"></span>
+          <button id="summary-follow" class="ib sm" type="button" title="Ask a follow-up" aria-label="Ask a follow-up" data-icon="chat"></button>
+          <button id="summary-collapse" class="ib sm" type="button" title="Collapse" aria-label="Collapse summary" data-icon="back"></button>
+        </div>
+        <div id="summary-body" class="summary-body"></div>
+        <div id="summary-sources" class="summary-sources"></div>
+      </section>
+      <div id="findbar" class="findbar" hidden>
+        <span data-icon="search"></span>
+        <input id="find-input" type="text" placeholder="Find on page" aria-label="Find on page">
+        <span id="find-count" class="find-count"></span>
+        <button id="find-prev" class="ib sm" aria-label="Previous match" title="Previous" data-icon="back"></button>
+        <button id="find-next" class="ib sm" aria-label="Next match" title="Next" data-icon="forward"></button>
+        <button id="find-close" class="ib sm" aria-label="Close find" title="Close" data-icon="close"></button>
+      </div>
+      <div id="content" class="content"></div>
+      <div id="toast" class="toast" hidden role="status">
+        <span id="toast-text"></span>
+        <button id="toast-action" class="btn small quiet" hidden></button>
+      </div>
+    </div>
+
+    <aside id="panel" class="panel" aria-label="Atlas">
+      <div class="panel-head">
+        <nav class="panel-tabs" role="tablist" aria-label="Atlas sections">
+          <button role="tab" data-view="today" aria-selected="true" title="Today" aria-label="Today" data-icon="today"></button>
+          <button role="tab" data-view="chat" aria-selected="false" title="Chat (⌘K)" aria-label="Chat" data-icon="chat"></button>
+          <button role="tab" data-view="school" aria-selected="false" title="School" aria-label="School" data-icon="school"></button>
+          <button role="tab" data-view="todos" aria-selected="false" title="To-dos" aria-label="To-dos" data-icon="todos"></button>
+        </nav>
+        <span id="panel-name" class="panel-name">Today</span>
+        <button id="panel-close" class="ib sm" title="Close (⌘.)" aria-label="Close panel" data-icon="close"></button>
+      </div>
+      <div id="ai-setup" class="ai-setup" hidden></div>
+      <div id="update-bar" class="update-bar" hidden></div>
+      <section id="pv-today" class="pv" data-view="today"></section>
+      <section id="pv-chat" class="pv" data-view="chat" hidden>
+        <div id="chat-log" class="chat-log"></div>
+        <div class="composer">
+          <div class="chips" id="chips">
+            <button type="button" title="Summarize this page" data-prompt="Summarize this page for me." data-page="1"><span data-icon="list"></span>Summarize</button>
+            <button type="button" title="Explain this page" data-prompt="Explain this page simply. What's the main point?" data-page="1"><span data-icon="info"></span>Explain</button>
+            <button type="button" title="Quiz me on this page" data-prompt="Quiz me on this page. Ask 5 short questions, numbered, then put the answers at the very end under a line that says Answers." data-page="1"><span data-icon="quiz"></span>Quiz</button>
+            <button type="button" title="Draft a reply" data-prompt="Draft a reply to this for me. Keep it short and sound like me." data-page="1"><span data-icon="reply"></span>Reply</button>
+            <button type="button" title="Turn assignments on this page into homework to-dos" data-prompt="Find every assignment, test, quiz or due date on this page and add each one as a homework to-do (tag hw) with its class and due date. Then list what you added." data-page="1"><span data-icon="todos"></span>To-dos</button>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <textarea id="chat-input" rows="1" placeholder="Ask Atlas" aria-label="Message Atlas"></textarea>
+            <button class="ib send" type="submit" id="chat-send" title="Send" aria-label="Send" data-icon="send"></button>
+          </form>
+          <label class="usepage"><input type="checkbox" id="use-page"> <span id="use-page-label">Use this page</span></label>
+        </div>
+      </section>
+      <section id="pv-school" class="pv" data-view="school" hidden></section>
+      <section id="pv-todos" class="pv" data-view="todos" hidden></section>
+      <footer class="panel-foot">
+        <a href="#" data-open="report" title="Scouting report" aria-label="Scouting report" data-icon="report"></a>
+        <a href="#" data-open="goals" title="Goals" aria-label="Goals" data-icon="goals"></a>
+        <a href="#" data-open="ratings" title="Ratings" aria-label="Ratings" data-icon="ratings"></a>
+        <a href="#" data-open="log" title="Log" aria-label="Log" data-icon="log"></a>
+        <a href="#" data-open="memory" title="Memory" aria-label="Memory" data-icon="memory"></a>
+        <a href="#" data-open="pfy" title="Programs For You" aria-label="Programs For You" data-icon="pfy"></a>
+        <a href="#" data-open="bookmarks" title="Bookmarks" aria-label="Bookmarks" data-icon="bookmarks"></a>
+        <a href="#" data-open="downloads" title="Downloads" aria-label="Downloads" data-icon="download"></a>
+        <span class="grow"></span>
+        <a href="#" data-open="settings" title="Settings" aria-label="Settings" data-icon="settings"></a>
+      </footer>
+    </aside>
+  </div>
+  <script src="shell.js"></script>
+</body>
+</html>

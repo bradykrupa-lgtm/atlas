@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/app/app.css">
+  <script src="/icons.js"></script>
+</head>
+<body>
+  <header class="top" id="top">
+    <a class="brand" href="#/start" title="New tab"><span data-icon="atlas"></span>Atlas</a>
+    <nav aria-label="Atlas pages">
+      <a href="#/report" data-route="report" title="Scouting report" aria-label="Scouting report" data-icon="report"></a>
+      <a href="#/goals" data-route="goals" title="Goals" aria-label="Goals" data-icon="goals"></a>
+      <a href="#/ratings" data-route="ratings" title="Ratings" aria-label="Ratings" data-icon="ratings"></a>
+      <a href="#/log" data-route="log" title="Log" aria-label="Log" data-icon="log"></a>
+      <a href="#/memory" data-route="memory" title="Memory" aria-label="Memory" data-icon="memory"></a>
+      <i class="sep"></i>
+      <a href="#/pfy" data-route="pfy" title="Programs For You" aria-label="Programs For You" data-icon="pfy"></a>
+      <a href="#/school" data-route="school" title="School Schedule" aria-label="School Schedule" data-icon="school"></a>
+      <i class="sep"></i>
+      <a href="#/bookmarks" data-route="bookmarks" title="Bookmarks" aria-label="Bookmarks" data-icon="bookmarks"></a>
+      <a href="#/downloads" data-route="downloads" title="Downloads" aria-label="Downloads" data-icon="download"></a>
+      <a href="#/history" data-route="history" title="History" aria-label="History" data-icon="history"></a>
+    </nav>
+    <span class="grow"></span>
+    <a class="navbtn" href="#/settings" data-route="settings" title="Settings" aria-label="Settings" data-icon="settings"></a>
+  </header>
+  <main id="main"><p class="muted">Loading…</p></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/app/app.js"></script>
+</body>
+</html>

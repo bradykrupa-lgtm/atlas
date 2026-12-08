@@ -1,0 +1,70 @@
+{
+  "name": "atlas-browser",
+  "productName": "Atlas",
+  "version": "1.1.0",
+  "description": "A personal-assistant browser: Atlas side panel, built-in ad blocker and AI search summaries.",
+  "main": "main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "./test/run.sh",
+    "build:mac": "electron-builder --mac --arm64",
+    "build:mac-intel": "electron-builder --mac --x64"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Brady Krupa",
+  "build": {
+    "appId": "com.bradykrupa.atlas",
+    "productName": "Atlas",
+    "copyright": "Brady Krupa",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main/**",
+      "lib/**",
+      "preload/**",
+      "ui/**",
+      "package.json",
+      "native/**"
+    ],
+    "protocols": [
+      {
+        "name": "Web page",
+        "schemes": [
+          "http",
+          "https"
+        ]
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dir"
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "darkModeSupport": false,
+      "extendInfo": {
+        "NSCameraUsageDescription": "Websites you visit in Atlas can ask to use your camera.",
+        "NSMicrophoneUsageDescription": "Websites you visit in Atlas can ask to use your microphone.",
+        "NSLocationWhenInUseUsageDescription": "Websites you visit in Atlas can ask for your location."
+      }
+    },
+    "asarUnpack": [
+      "native/**"
+    ]
+  },
+  "license": "MIT"
+}
